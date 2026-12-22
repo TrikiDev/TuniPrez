@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TuniPrez - Présentation de films</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10131e;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292d3c}
+.logo{font-size:27px;font-weight:bold;color:#e9b85b}
+.logo span{color:white}
+.tag{color:#aaa;font-size:13px}
+main{max-width:850px;margin:65px auto;padding:20px;text-align:center}
+h1{font-size:38px;margin-bottom:12px}
+h1 span{color:#e9b85b}
+.subtitle{color:#b6b8c4;line-height:1.7}
+.search{display:flex;gap:10px;margin:35px auto;max-width:650px}
+input{flex:1;min-width:0;padding:16px;border-radius:9px;border:1px solid #41475b;background:#1c2130;color:white;font-size:16px}
+button{border:0;border-radius:9px;padding:15px 22px;background:#e9b85b;color:#171717;font-weight:bold;font-size:15px;cursor:pointer}
+.panel{background:#1a1f2e;border:1px solid #303649;border-radius:14px;padding:25px;margin-top:35px;text-align:left}
+.panel h2{color:#e9b85b;margin-top:0}
+.features{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:25px}
+.feature{background:#222839;padding:18px;border-radius:10px;color:#d5d6df}
+.feature b{display:block;color:white;margin-bottom:7px}
+.note{font-size:13px;color:#9da2b3;margin-top:25px}
+footer{text-align:center;color:#777;padding:35px;font-size:13px}
+@media(max-width:550px){h1{font-size:29px}.search{flex-direction:column}.features{grid-template-columns:1fr}main{margin-top:35px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">Tuni<span>Prez</span></div>
+<div class="tag">CINÉMA • SÉRIES</div>
+</header>
+<main>
+<h1>Créez vos présentations <span>cinéma</span></h1>
+<p class="subtitle">
+Trouvez un film ou une série et préparez une présentation professionnelle en quelques secondes.
+</p>
+<div class="search">
+<input id="movie" type="text" placeholder="Nom du film ou de la série...">
+<button onclick="searchMovie()">Créer ma présentation</button>
+</div>
+<div class="panel" id="result">
+<h2>Votre présentation, simplement.</h2>
+<p class="subtitle">Une fiche claire et élégante avec les informations essentielles :</p>
+<div class="features">
+<div class="feature"><b>🎬 Informations</b>Titre, année, genre et durée</div>
+<div class="feature"><b>🌍 Langue originale</b>Langue du film ou de la série</div>
+<div class="feature"><b>⭐ Évaluation</b>Note, réalisateur et acteurs</div>
+<div class="feature"><b>📖 Synopsis</b>Résumé court en français</div>
+<div class="feature"><b>🔗 Liens officiels</b>Où regarder légalement</div>
+<div class="feature"><b>📄 Exportation</b>PDF, PowerPoint et copie du texte</div>
+</div>
+<p class="note">TuniPrez — Votre cinéma, votre présentation.</p>
+</div>
+</main>
+<footer>© 2026 TuniPrez — Tous droits réservés</footer>
+<script>
+function searchMovie(){
+const name=document.getElementById('movie').value.trim();
+if(!name){alert('Veuillez saisir le nom d’un film ou d’une série.');return;}
+alert('Bienvenue sur TuniPrez ! La connexion à la base de données des films sera ajoutée dans la prochaine étape.');
+}
+</script>
+</body>
+</html>
