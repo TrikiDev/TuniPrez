@@ -26,12 +26,52 @@ button{border:0;border-radius:9px;padding:15px 22px;background:#e9b85b;color:#17
 .feature b{display:block;color:white;margin-bottom:7px}
 .note{font-size:13px;color:#9da2b3;margin-top:25px}
 footer{text-align:center;color:#777;padding:35px;font-size:13px}
-@media(max-width:550px){h1{font-size:29px}.search{flex-direction:column}.features{grid-template-columns:1fr}main{margin-top:35px}}
+[hidden]{display:none!important}
+.logo{text-decoration:none}
+button:disabled{opacity:.6;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #e9b85b;outline-offset:3px}
+.secondary{background:#222839;color:#fff;border:1px solid #41475b}
+.message{color:#b6b8c4;margin:0;min-height:1.4em}
+.message.error{color:#ffb4a8}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;justify-content:flex-start;width:100%;height:100%;padding:0;overflow:hidden;background:#222839;color:#fff;text-align:left;border:1px solid #303649}
+.card:hover{border-color:#e9b85b}
+.card .text{padding:12px;overflow-wrap:anywhere}
+.card small{display:block;color:#b6b8c4;font-weight:normal;font-size:13px;margin-top:5px}
+.poster{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:2/3;background:#10131e;color:#9da2b3;font-size:13px;font-weight:normal;object-fit:cover}
+.more{display:block;margin:22px auto 0}
+.back{padding:10px 16px;margin-bottom:20px}
+.sheet{display:grid;grid-template-columns:240px minmax(0,1fr);gap:26px;align-items:start}
+.sheet .poster{border-radius:10px}
+.sheet h2{font-size:27px;margin-bottom:6px;overflow-wrap:anywhere;outline:none}
+.sheet h3{font-size:16px;margin:24px 0 8px}
+.sheet p{line-height:1.7;color:#d5d6df;margin:0;overflow-wrap:anywhere}
+.sheet .original{color:#9da2b3;font-size:14px}
+.facts{margin:18px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;line-height:1.5}
+.facts dt{color:#9da2b3}
+.facts dd{margin:0;overflow-wrap:anywhere}
+.links{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.links a{display:inline-block;padding:11px 16px;border-radius:9px;border:1px solid #e9b85b;color:#e9b85b;text-decoration:none;font-weight:bold;font-size:14px;overflow-wrap:anywhere}
+.copy{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:26px}
+.extras{border-top:1px solid #303649;margin-top:28px;padding-top:24px}
+.extras h3{margin:0 0 6px}
+.extras label{display:block;font-size:14px;color:#d5d6df}
+.extras input{display:block;width:100%;margin-top:7px;padding:13px}
+.extras input[aria-invalid=true]{border-color:#ffb4a8}
+.extras .note{margin:0 0 18px}
+.size{max-width:240px}
+.linkrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;gap:10px;align-items:end;margin-top:16px}
+.linkrow button{padding:13px 16px}
+.linkrow .message{grid-column:1/-1;font-size:13px;min-height:0}
+.addlink{margin-top:16px;padding:12px 18px}
+footer a{color:#aaa}
+@media(max-width:700px){.sheet{grid-template-columns:minmax(0,1fr)}.sheet .poster{max-width:240px;margin:0 auto}}
+@media(max-width:550px){.panel{padding:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.linkrow{grid-template-columns:minmax(0,1fr)}.copy button{width:100%}h1{font-size:29px}.search{flex-direction:column}.features{grid-template-columns:1fr}main{margin-top:35px}}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">Tuni<span>Prez</span></div>
+<a class="logo" href="/">Tuni<span>Prez</span></a>
 <div class="tag">CINÉMA • SÉRIES</div>
 </header>
 <main>
@@ -39,10 +79,31 @@ footer{text-align:center;color:#777;padding:35px;font-size:13px}
 <p class="subtitle">
 Trouvez un film ou une série et préparez une présentation professionnelle en quelques secondes.
 </p>
-<div class="search">
-<input id="movie" type="text" placeholder="Nom du film ou de la série...">
-<button onclick="searchMovie()">Créer ma présentation</button>
+<form class="search" id="search" role="search">
+<input id="movie" type="text" maxlength="150" autocomplete="off" enterkeyhint="search" aria-label="Nom du film ou de la série" placeholder="Nom du film ou de la série...">
+<button type="submit">Créer ma présentation</button>
+</form>
+<p class="message" id="status" role="status"></p>
+<section class="panel" id="matches" aria-labelledby="matches-title" hidden>
+<h2 id="matches-title">Choisissez un titre</h2>
+<ul class="grid" id="matches-list"></ul>
+<button class="secondary more" id="more" type="button" hidden>Voir plus de résultats</button>
+</section>
+<section class="panel" id="presentation" hidden>
+<button class="secondary back" id="back" type="button">← Retour aux résultats</button>
+<div id="sheet"></div>
+<div class="copy">
+<button id="copy" type="button">Copier la présentation</button>
+<p class="message" id="copy-status" role="status"></p>
 </div>
+<div class="extras">
+<h3>Taille du fichier et liens de téléchargement</h3>
+<p class="note">Facultatif. À remplir uniquement pour des contenus que vous avez le droit de partager. Ces informations s’ajoutent à la fiche et au texte copié.</p>
+<label class="size">Taille du fichier<input id="size" type="text" maxlength="40" autocomplete="off" placeholder="Ex. : 2,4 Go"></label>
+<div id="linkrows"></div>
+<button class="secondary addlink" id="addlink" type="button">Ajouter un lien</button>
+</div>
+</section>
 <div class="panel" id="result">
 <h2>Votre présentation, simplement.</h2>
 <p class="subtitle">Une fiche claire et élégante avec les informations essentielles :</p>
@@ -57,13 +118,7 @@ Trouvez un film ou une série et préparez une présentation professionnelle en 
 <p class="note">TuniPrez — Votre cinéma, votre présentation.</p>
 </div>
 </main>
-<footer>© 2026 TuniPrez — Tous droits réservés</footer>
-<script>
-function searchMovie(){
-const name=document.getElementById('movie').value.trim();
-if(!name){alert('Veuillez saisir le nom d’un film ou d’une série.');return;}
-alert('Bienvenue sur TuniPrez ! La connexion à la base de données des films sera ajoutée dans la prochaine étape.');
-}
-</script>
+<footer>© 2026 TuniPrez — Tous droits réservés<br><br>Données et affiches : <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>. Ce produit utilise l’API TMDB mais n’est ni approuvé ni certifié par TMDB.</footer>
+<script src="/app.js" defer></script>
 </body>
 </html>
